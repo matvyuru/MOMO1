@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Авторы</title>
+    <link rel="stylesheet" type="text/css" href="#{request.contextPath}/css/style.css"/>
+</h:head>
+<h:body>
+    <h1>Авторы</h1>
+
+    <h:form>
+        <h:dataTable value="#{libraryView.authors}" var="a" border="1">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{a.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Имя</f:facet>
+                #{a.firstName}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Фамилия</f:facet>
+                #{a.lastName}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Страна</f:facet>
+                #{a.country}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Действие</f:facet>
+                <h:commandButton value="Редактировать" action="#{libraryView.editAuthor(a)}"/>
+                <h:commandButton value="Удалить" action="#{libraryView.deleteAuthor(a.id)}"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <h:panelGroup rendered="#{libraryView.editingAuthor != null}">
+        <h3>Редактирование автора</h3>
+        <h:form>
+            <h:outputLabel value="Имя: "/>
+            <h:inputText value="#{libraryView.editingAuthor.firstName}"/>
+            <h:outputLabel value="Фамилия: "/>
+            <h:inputText value="#{libraryView.editingAuthor.lastName}"/>
+            <h:outputLabel value="Страна: "/>
+            <h:inputText value="#{libraryView.editingAuthor.country}"/>
+            <h:commandButton value="Сохранить" action="#{libraryView.saveAuthor}"/>
+            <h:commandButton value="Отмена" action="#{libraryView.cancelAuthorEdit}"/>
+        </h:form>
+    </h:panelGroup>
+
+    <h3>Добавить автора</h3>
+    <h:form>
+        <h:outputLabel value="Имя: "/>
+        <h:inputText value="#{libraryView.newAuthor.firstName}"/>
+        <h:outputLabel value="Фамилия: "/>
+        <h:inputText value="#{libraryView.newAuthor.lastName}"/>
+        <h:outputLabel value="Страна: "/>
+        <h:inputText value="#{libraryView.newAuthor.country}"/>
+        <h:commandButton value="Добавить" action="#{libraryView.addAuthor}"/>
+    </h:form>
+
+    <h:link value="Назад" outcome="index"/>
+</h:body>
+</html>

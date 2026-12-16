@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Книги</title>
+    <link rel="stylesheet" type="text/css" href="#{request.contextPath}/css/style.css"/>
+</h:head>
+<h:body>
+    <h1>Книги</h1>
+
+    <h:form>
+        <h:dataTable value="#{libraryView.books}" var="b" border="1">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{b.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Название</f:facet>
+                #{b.title}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Год</f:facet>
+                #{b.publishYear}
+            </h:column>
+            <h:column>
+                <f:facet name="header">ISBN</f:facet>
+                #{b.isbn}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Автор</f:facet>
+                #{b.author.firstName} #{b.author.lastName}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Действие</f:facet>
+                <h:commandButton value="Редактировать" action="#{libraryView.editBook(b)}"/>
+                <h:commandButton value="Удалить" action="#{libraryView.deleteBook(b.id)}"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <h:panelGroup rendered="#{libraryView.editingBook != null}">
+        <h3>Редактирование книги</h3>
+        <h:form>
+            <h:outputLabel value="Название: "/>
+            <h:inputText value="#{libraryView.editingBook.title}"/>
+            <h:outputLabel value="Год: "/>
+            <h:inputText value="#{libraryView.editingBook.publishYear}"/>
+            <h:commandButton value="Сохранить" action="#{libraryView.saveBook}"/>
+            <h:commandButton value="Отмена" action="#{libraryView.cancelBookEdit}"/>
+        </h:form>
+    </h:panelGroup>
+
+    <h3>Добавить книгу</h3>
+    <h:form>
+        <h:outputLabel value="Название: "/>
+        <h:inputText value="#{libraryView.newBook.title}"/>
+        <h:outputLabel value="Год: "/>
+        <h:inputText value="#{libraryView.newBook.publishYear}"/>
+        <h:outputLabel value="Автор: "/>
+        <h:selectOneMenu value="#{libraryView.selectedAuthorId}">
+            <f:selectItems value="#{libraryView.authors}" var="a"
+                           itemLabel="#{a.lastName} #{a.firstName}"
+                           itemValue="#{a.id}"/>
+        </h:selectOneMenu>
+        <h:commandButton value="Добавить" action="#{libraryView.addBook}"/>
+    </h:form>
+
+    <h:link value="Назад" outcome="index"/>
+</h:body>
+</html>
